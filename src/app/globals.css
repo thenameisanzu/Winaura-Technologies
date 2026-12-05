@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Design tokens (space-separated RGB so Tailwind opacity utilities work) */
+/* ------------------------------------------------------------------ */
+:root {
+  --ink: 8 8 11;          /* page background – near black */
+  --ink-2: 16 16 21;      /* raised surfaces */
+  --bone: 238 233 223;    /* warm off-white text / light sections */
+  --accent: 255 91 46;    /* vermilion – the single brand accent */
+  --glow: 255 170 110;    /* soft amber used only for glows */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  background: rgb(var(--ink));
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis handles smooth scrolling */
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  background: rgb(var(--ink));
+  color: rgb(var(--bone));
+  font-family: "Inter Variable", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection { background: rgb(var(--accent)); color: rgb(var(--ink)); }
+
+/* Custom scrollbar (desktop) */
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: rgb(var(--ink)); }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--bone) / 0.18); border-radius: 10px; border: 2px solid rgb(var(--ink)); }
+}
+
+/* Keyboard focus ring */
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
+
+@layer components {
+  /* Page gutter + max width used by every section */
+  .container-x { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12; }
+
+  /* Small mono-ish label above headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-bone/60;
+  }
+  .eyebrow::before { content: ""; @apply h-px w-8 bg-accent; }
+
+  /* Big display headings */
+  .h-display { @apply font-display font-medium leading-[0.98] tracking-[-0.035em]; }
+  .h-xl { @apply h-display text-[clamp(2.6rem,8.2vw,7.2rem)]; }
+  .h-lg { @apply h-display text-[clamp(2.1rem,5.2vw,4.4rem)]; }
+  .h-md { @apply h-display text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.08]; }
+  /* Italic serif accent word inside headings */
+  .accent-serif { @apply font-serif italic font-normal tracking-[-0.01em] text-accent; }
+
+  .lead { @apply text-[1.05rem] leading-[1.7] text-bone/70 sm:text-lg; }
+
+  /* Hairline card */
+  .card {
+    @apply relative overflow-hidden rounded-3xl border border-bone/10 bg-ink-2/70 backdrop-blur-sm;
+  }
+
+  /* Light editorial section */
+  .tone-light { background: rgb(var(--bone)); color: rgb(var(--ink)); }
+  .tone-light .lead { color: rgb(var(--ink) / 0.68); }
+  .tone-light .eyebrow { color: rgb(var(--ink) / 0.6); }
+
+  /* Film-grain overlay (SVG noise, no image request) */
+  .grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+/* Outlined text (used for giant footer wordmark / numerals) */
+.text-outline { -webkit-text-stroke: 1px rgb(var(--bone) / 0.32); color: transparent; }
+.tone-light .text-outline { -webkit-text-stroke: 1px rgb(var(--ink) / 0.22); }
+
+/* Fix 100vh on mobile browsers */
+.min-h-screen-dvh { min-height: 100vh; min-height: 100dvh; }
+
+/* Scrolling marquee pauses on hover */
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

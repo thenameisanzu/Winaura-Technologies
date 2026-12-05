@@ -1,0 +1,7 @@
+// Tiny className joiner (avoids pulling in clsx for one function)
+export function cn(...parts: Array<string | false | null | undefined>) {
+  return parts.filter(Boolean).join(" ");
+}
+
+// Shared easing used across all motion – a smooth "expo out"
+export const EASE = [0.22, 1, 0.36, 1] as const;
