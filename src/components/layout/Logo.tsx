@@ -18,7 +18,7 @@ export function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
 }
 
 /**
- * Full WinAura Technologies brand lockup (transparent PNG for dark backgrounds).
+ * Full WinAura Technologies brand lockup (transparent PNG, original blue & orange).
  */
 export function Logo({ className }: { className?: string }) {
   return (
@@ -28,10 +28,10 @@ export function Logo({ className }: { className?: string }) {
       className={`inline-flex items-center transition-opacity hover:opacity-90 ${className ?? ""}`}
     >
       <Image
-        src="/logo-dark.png"
+        src="/logo.png"
         alt="WinAura Technologies"
-        width={723}
-        height={445}
+        width={704}
+        height={429}
         priority
         className="h-10 w-auto object-contain sm:h-11"
       />
